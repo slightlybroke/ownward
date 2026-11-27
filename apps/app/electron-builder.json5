@@ -1,0 +1,28 @@
+﻿{
+  "appId": "com.ownward.app",
+  "productName": "Ownward",
+  "directories": {
+    "buildResources": "resources",
+    "output": "release"
+  },
+  "files": [
+    "out/**"
+  ],
+  "mac": {
+    "icon": "resources/brand/icons/icon-512.png",
+    "category": "public.app-category.developer-tools",
+    "target": ["dmg", "zip"]
+  },
+  "win": {
+    "icon": "resources/brand/icons/favicon.ico",
+    "target": ["nsis", "zip"]
+  },
+  "linux": {
+    "icon": "resources/brand/icons/icon-512.png",
+    "target": ["AppImage", "deb"]
+  },
+  "nsis": {
+    "oneClick": false,
+    "allowToChangeInstallationDirectory": true
+  }
+}

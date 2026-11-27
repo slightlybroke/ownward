@@ -1,0 +1,65 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap');
+
+/* Brand design tokens â€” inlined to avoid cross-package CSS import issues in Vite */
+:root {
+  --ownward-obsidian: #141613;
+  --ownward-momentum: #C5F477;
+  --ownward-canvas: #F5F5EF;
+  --ownward-sage: #819184;
+  --ownward-darkSurface: #20231E;
+  --ownward-darkBorder: #34382F;
+  --ownward-darkMuted: #A7ABA1;
+  --ownward-lightMuted: #384138;
+  --ownward-display: "Inter Display", "Inter", sans-serif;
+  --ownward-body: "Inter", sans-serif;
+}
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+  }
+
+  body {
+    background-color: var(--ownward-obsidian);
+    color: var(--ownward-canvas);
+    font-family: var(--ownward-body);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Electron drag regions */
+  .drag-region {
+    -webkit-app-region: drag;
+  }
+
+  .no-drag {
+    -webkit-app-region: no-drag;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 4px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: var(--ownward-darkBorder);
+    border-radius: 2px;
+  }
+}

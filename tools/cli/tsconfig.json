@@ -1,0 +1,16 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "include": ["src/**/*"],
+  "compilerOptions": {
+    "outDir": "dist",
+    "rootDir": "src",
+    "composite": true,
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "paths": {
+      "@ownward/core": ["../../packages/core/src/index.ts"],
+      "@ownward/task-factory": ["../../packages/task-factory/src/index.ts"],
+      "@ownward/harbor": ["../../packages/harbor/src/index.ts"]
+    }
+  }
+}

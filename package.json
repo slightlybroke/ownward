@@ -1,0 +1,27 @@
+{
+  "name": "ownward",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Voice-first AI technical partner for everyone building with AI",
+  "engines": {
+    "node": ">=20.0.0",
+    "pnpm": ">=9.0.0"
+  },
+  "scripts": {
+    "dev": "pnpm --filter @ownward/app dev",
+    "build": "pnpm --filter @ownward/app build",
+    "build:cli": "pnpm --filter @ownward/cli build",
+    "preview": "pnpm --filter @ownward/app preview",
+    "typecheck": "pnpm -r typecheck",
+    "lint": "pnpm -r lint",
+    "test": "pnpm -r test",
+    "test:coverage": "pnpm -r test:coverage"
+  },
+  "devDependencies": {
+    "@typescript-eslint/eslint-plugin": "^8.0.0",
+    "@typescript-eslint/parser": "^8.0.0",
+    "eslint": "^9.0.0",
+    "prettier": "^3.0.0",
+    "typescript": "^5.5.0"
+  }
+}

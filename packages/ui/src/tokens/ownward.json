@@ -1,0 +1,27 @@
+{
+  "brand": "Ownward",
+  "colors": {
+    "obsidian": "#141613",
+    "momentum": "#C5F477",
+    "canvas": "#F5F5EF",
+    "sage": "#819184",
+    "darkSurface": "#20231E",
+    "darkBorder": "#34382F",
+    "darkMuted": "#A7ABA1",
+    "lightMuted": "#384138"
+  },
+  "typography": {
+    "display": "Inter Display",
+    "body": "Inter",
+    "weights": [
+      400,
+      500,
+      600
+    ]
+  },
+  "radius": {
+    "small": 8,
+    "medium": 12,
+    "large": 20
+  }
+}

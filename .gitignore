@@ -1,0 +1,78 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Build outputs
+dist/
+dist-electron/
+out/
+build/
+release/
+
+# Local environment
+.env
+.env.local
+.env.*.local
+*.env
+
+# Development databases
+*.db
+*.sqlite
+*.sqlite3
+
+# OS artifacts
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE artifacts
+.idea/
+*.swp
+*.swo
+.vscode/settings.json
+.vscode/launch.json
+
+# Local agent context (never committed)
+.local/
+.antigravity/
+AGENTS.md
+CLAUDE.md
+GEMINI.md
+CURSOR.md
+.cursor/
+.aider*
+
+# Runtime
+logs/
+*.log
+npm-debug.log*
+pnpm-debug.log*
+
+# Harbor evaluation artifacts (locally managed)
+.harbor-cache/
+evaluation-repos/
+task-outputs/
+task-evidence/
+docker-logs/
+
+# Credentials
+*.pem
+*.key
+*.p12
+*.pfx
+credentials.json
+secrets.json
+
+# Generated temporary artifacts
+*.tmp
+*.bak
+
+# Generated Harbor task packages (output, not source)
+tasks/
+
+# TypeScript build info (local only)
+*.tsbuildinfo
+
+# Electron app build output
+out/
+release/
