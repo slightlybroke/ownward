@@ -35,6 +35,9 @@ desktop.ini
 # Local agent context (never committed)
 .local/
 .antigravity/
+.agent/
+.agents/
+.gemini/
 AGENTS.md
 CLAUDE.md
 GEMINI.md
@@ -50,6 +53,7 @@ pnpm-debug.log*
 
 # Harbor evaluation artifacts (locally managed)
 .harbor-cache/
+jobs/
 evaluation-repos/
 task-outputs/
 task-evidence/

@@ -43,6 +43,10 @@ function createWindow(): void {
   }
 }
 
+if (process.env['OWNWARD_CDP_PORT']) {
+  app.commandLine.appendSwitch('remote-debugging-port', process.env['OWNWARD_CDP_PORT'])
+}
+
 app.whenReady().then(() => {
   registerIpcHandlers()
   createWindow()

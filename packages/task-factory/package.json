@@ -9,12 +9,15 @@
   "scripts": {
     "typecheck": "tsc --noEmit",
     "lint": "eslint src",
-    "test": "vitest run",
+    "test": "vitest run --passWithNoTests --exclude \"**/*.integration.test.ts\"",
+    "test:integration": "vitest run --passWithNoTests src/pipeline/zodBaselineDiagnostics.integration.test.ts",
     "test:watch": "vitest"
   },
   "dependencies": {
+    "@ownward/agents": "workspace:*",
     "@ownward/core": "workspace:*",
-    "@ownward/harbor": "workspace:*"
+    "@ownward/harbor": "workspace:*",
+    "zod": "4.6.7"
   },
   "devDependencies": {
     "@types/node": "^22.0.0",

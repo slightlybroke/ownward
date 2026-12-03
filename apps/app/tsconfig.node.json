@@ -1,0 +1,21 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "include": [
+    "electron.vite.config.ts",
+    "src/main/**/*",
+    "src/preload/**/*",
+    "src/shared/**/*"
+  ],
+  "compilerOptions": {
+    "composite": true,
+    "types": ["node", "electron-vite/node"],
+    "paths": {
+      "@main/*": ["./src/main/*"],
+      "@shared/*": ["./src/shared/*"],
+      "@ownward/core": ["../../packages/core/src/index.ts"],
+      "@ownward/core/node": ["../../packages/core/src/node.ts"],
+      "@ownward/providers": ["../../packages/providers/src/index.ts"],
+      "@ownward/task-factory": ["../../packages/task-factory/src/index.ts"]
+    }
+  }
+}

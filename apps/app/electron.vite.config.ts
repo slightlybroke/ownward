@@ -1,13 +1,26 @@
 import { resolve } from 'path'
 import { defineConfig, externalizeDepsPlugin } from 'electron-vite'
 import react from '@vitejs/plugin-react'
+import tailwindcss from '@tailwindcss/vite'
 
 export default defineConfig({
   main: {
-    plugins: [externalizeDepsPlugin()],
+    plugins: [
+      externalizeDepsPlugin({
+        exclude: [
+          '@ownward/core',
+          '@ownward/providers',
+          '@ownward/task-factory',
+          '@ownward/harbor',
+          '@ownward/agents',
+        ],
+      }),
+    ],
     build: {
-      lib: {
-        entry: resolve(__dirname, 'src/main/index.ts'),
+      rollupOptions: {
+        input: {
+          index: resolve(__dirname, 'src/main/index.ts'),
+        },
       },
     },
     resolve: {
@@ -45,8 +58,9 @@ export default defineConfig({
       alias: {
         '@renderer': resolve(__dirname, 'src/renderer/src'),
         '@shared': resolve(__dirname, 'src/shared'),
+        '@ownward/ui/tokens': resolve(__dirname, '../../packages/ui/src/tokens/ownward.css'),
       },
     },
-    plugins: [react()],
+    plugins: [react(), tailwindcss()],
   },
 })

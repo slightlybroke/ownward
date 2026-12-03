@@ -8,18 +8,22 @@
   },
   "scripts": {
     "dev": "tsx src/index.ts",
-    "build": "tsc --project tsconfig.json",
+    "build": "tsc --noEmit && node build.mjs",
     "typecheck": "tsc --noEmit",
     "lint": "eslint src",
     "test": "vitest run"
   },
   "dependencies": {
+    "@ownward/agents": "workspace:*",
     "@ownward/core": "workspace:*",
+    "@ownward/providers": "workspace:*",
     "@ownward/task-factory": "workspace:*",
-    "@ownward/harbor": "workspace:*"
+    "@ownward/harbor": "workspace:*",
+    "zod": "4.6.7"
   },
   "devDependencies": {
     "@types/node": "^22.0.0",
+    "esbuild": "0.25.12",
     "tsx": "^4.0.0",
     "typescript": "^5.5.0",
     "vitest": "^2.0.0"

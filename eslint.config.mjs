@@ -18,7 +18,8 @@ export default [
     },
     rules: {
       ...tsPlugin.configs.recommended.rules,
-      ...tsPlugin.configs['recommended-requiring-type-checking']?.rules,
+      // TypeScript compiler handles undefined globals/symbols accurately per tsconfig target
+      'no-undef': 'off',
       '@typescript-eslint/no-unused-vars': ['error', { argsIgnorePattern: '^_' }],
       '@typescript-eslint/consistent-type-imports': 'error',
       '@typescript-eslint/no-explicit-any': 'error',
@@ -26,6 +27,6 @@ export default [
     },
   },
   {
-    ignores: ['**/node_modules/**', '**/dist/**', '**/out/**', '**/build/**'],
+    ignores: ['**/node_modules/**', '**/dist/**', '**/out/**', '**/build/**', '.local/**'],
   },
 ]

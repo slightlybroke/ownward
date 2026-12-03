@@ -1,22 +1,6 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap');
-
-/* Brand design tokens â€” inlined to avoid cross-package CSS import issues in Vite */
-:root {
-  --ownward-obsidian: #141613;
-  --ownward-momentum: #C5F477;
-  --ownward-canvas: #F5F5EF;
-  --ownward-sage: #819184;
-  --ownward-darkSurface: #20231E;
-  --ownward-darkBorder: #34382F;
-  --ownward-darkMuted: #A7ABA1;
-  --ownward-lightMuted: #384138;
-  --ownward-display: "Inter Display", "Inter", sans-serif;
-  --ownward-body: "Inter", sans-serif;
-}
-
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import '@ownward/ui/tokens';
+@import 'tailwindcss';
 
 @layer base {
   :root {

@@ -6,7 +6,9 @@
     "rootDir": "src",
     "composite": true,
     "paths": {
+      "@ownward/agents": ["../agents/src/index.ts"],
       "@ownward/core": ["../core/src/index.ts"],
+      "@ownward/core/node": ["../core/src/node.ts"],
       "@ownward/harbor": ["../harbor/src/index.ts"]
     }
   }

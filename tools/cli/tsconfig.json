@@ -5,10 +5,11 @@
     "outDir": "dist",
     "rootDir": "src",
     "composite": true,
-    "module": "NodeNext",
-    "moduleResolution": "NodeNext",
     "paths": {
+      "@ownward/agents": ["../../packages/agents/src/index.ts"],
       "@ownward/core": ["../../packages/core/src/index.ts"],
+      "@ownward/core/node": ["../../packages/core/src/node.ts"],
+      "@ownward/providers": ["../../packages/providers/src/index.ts"],
       "@ownward/task-factory": ["../../packages/task-factory/src/index.ts"],
       "@ownward/harbor": ["../../packages/harbor/src/index.ts"]
     }
