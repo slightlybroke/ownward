@@ -2,188 +2,102 @@
 
 **Build it. Trust it. Own it.**
 
-Ownward is a voice-first AI technical partner for everyone building software with AI coding agents. It helps you understand, verify, and confidently own what you are building — without needing to become a software engineer.
+Ownward is a voice-first software ownership platform and automated Coding Task Factory for people who build software with AI.
 
 ---
 
-## What Ownward does
+## The Problem It Solves
 
-AI has made software creation accessible. Ownward makes software *ownership* accessible.
-
-Ownward works alongside your existing AI coding agent. It is not another code editor, IDE, or generic chatbot. It is an independent agentic orchestration, software intelligence, and verification platform that keeps you informed and in control as your software evolves.
-
-**You can:**
-
-- Describe your application, business goals, and expectations through natural voice conversation.
-- Discover what your software currently does, what is missing, and what has not been verified.
-- Generate clear, testable feature-development tasks backed by reference implementations and automated tests.
-- Delegate approved tasks to a supported AI coding agent.
-- Independently verify what the agent built — using real execution evidence, not the agent's own assessment.
-- Ask questions about implementation decisions, performance, and risk.
-- Understand what it would take to deploy your application safely.
+AI-assisted builders can generate code quickly, but often inherit repositories they cannot easily inspect, explain, or independently verify. Ownward bridges that gap by turning any existing project into a structured ownership workflow—separating verified repository facts from assumptions, and validating every AI-generated change in isolated Docker sandboxes.
 
 ---
 
-## Who it is for
+## Key Features & Capabilities
 
-Ownward is designed for:
-
-- Non-technical founders building products with AI coding agents.
-- Independent builders and solo entrepreneurs.
-- Small teams where technical oversight is limited.
-- Anyone creating software who wants confidence in what they own.
-
----
-
-## Target experience
-
-1. Install and open Ownward.
-2. Connect an AI intelligence provider using your own API credentials.
-3. Select a local project directory.
-4. Describe your application through voice or text — your goals, users, and expectations.
-5. Let Ownward inspect the repository and understand what already exists.
-6. Discover capabilities that exist, are missing, or have not been verified.
-7. Receive understandable explanations and actionable recommendations.
-8. Generate realistic development tasks with clear requirements and automated tests.
-9. Delegate approved tasks to a supported coding agent.
-10. Verify the agent's implementation independently.
-11. Understand deployment requirements and unresolved production risks.
-12. Deploy with guidance and explicit approval at every step.
-13. Continue verifying as your software evolves.
+- **Project-First Onboarding:** Select an existing local repository (native folder picker or drag-and-drop) with persisted recent projects.
+- **Voice-First Project Story:** Capture your product vision with a live Web Audio API (`AnalyserNode`) waveform, guided questions (*What are you building? Who is it for? What must never break?*), editable transcripts, and text fallback.
+- **Truthful Repository Assessment (`Understand`):** Distinguishes verified repository facts, executed checks, user-stated intent, and unverified areas.
+- **Guided Coding Task Factory (`Improve`):** Discovers missing capabilities, generates independent black-box tests and reference implementations in isolated git worktrees, and surfaces cost, permissions, and approval controls upfront.
+- **Independent Docker Verification (`Verify`):** Packages tasks for **Harbor v0.25.x** and runs `harbor lint`, `nop` (baseline), and `oracle` (reference patch) checks inside Docker.
+- **Launch Readiness (`Launch`):** Summarizes verified vs. unverified functionality and exports a Software Ownership Report.
+- **BYOK & Local Agent Support (`Settings & Connections`):** Connect your own Gemini API key (Free Tier supported) or local coding-agent adapters (`gemini-cli`, `agy`).
 
 ---
 
-## Architecture
+## How It Works
 
-Ownward is a local-first, desktop-first application.
-
-```
-┌─────────────────────────────────────────────────────────────────┐
-│  Ownward Desktop Application (Electron + React + TypeScript)    │
-│                                                                 │
-│  ┌─────────────┐  ┌──────────────┐  ┌─────────────────────┐   │
-│  │  Voice UI   │  │  Project     │  │  Verification       │   │
-│  │  & Chat     │  │  Intelligence│  │  Dashboard          │   │
-│  └─────────────┘  └──────────────┘  └─────────────────────┘   │
-│                                                                 │
-│  ───────────────── Secure IPC boundary ─────────────────────── │
-│                                                                 │
-│  ┌─────────────┐  ┌──────────────┐  ┌─────────────────────┐   │
-│  │  Core       │  │  Task        │  │  Harbor             │   │
-│  │  Engine     │  │  Factory     │  │  Integration        │   │
-│  └─────────────┘  └──────────────┘  └─────────────────────┘   │
-│                                                                 │
-│  ┌─────────────────────────┐  ┌─────────────────────────────┐ │
-│  │  Intelligence Providers │  │  Coding Agent Gateway       │ │
-│  │  (BYOK: Anthropic,      │  │  (Detection, delegation,    │ │
-│  │  Gemini, OpenAI, ...)   │  │  verification)              │ │
-│  └─────────────────────────┘  └─────────────────────────────┘ │
-└─────────────────────────────────────────────────────────────────┘
-              │                              │
-   ┌──────────┴──────────┐      ┌───────────┴───────────┐
-   │  Local filesystem   │      │  Docker (isolated      │
-   │  (project repos)    │      │  task execution)       │
-   └─────────────────────┘      └───────────────────────┘
-```
-
-### Monorepo packages
-
-| Package | Purpose |
-|---|---|
-| `apps/app` | Electron desktop application (main, preload, renderer) |
-| `packages/core` | Shared intelligence engine, project context, voice abstraction |
-| `packages/task-factory` | Coding Task Factory pipeline (shared by app and CLI) |
-| `packages/harbor` | Harbor v0.25.x task package generation and validation |
-| `packages/providers` | Intelligence provider implementations (Anthropic, Gemini, ...) |
-| `packages/ui` | Shared design system components and brand tokens |
-| `tools/cli` | CLI entrypoint for the Task Factory pipeline |
-
-### Key design decisions
-
-- **BYOK (Bring Your Own Key):** Ownward does not store or proxy your API credentials. You connect your own AI provider directly.
-- **Local-first:** Project context, task history, and evidence are stored locally using SQLite. No mandatory cloud database.
-- **Secure IPC:** The renderer process runs fully sandboxed. All system access is mediated through a narrow, validated IPC surface.
-- **Provider-agnostic:** Intelligence providers are pluggable. Ownward does not depend permanently on a single foundation model.
-- **Independent verification:** Task validation executes in isolated Docker containers. The verifier result is evidence, not assumption.
-- **Shared engine:** The CLI and desktop application use the same task-factory engine. There is no separate implementation.
+1. **Repository Intelligence (`packages/task-factory`):** Indexes source files, test files, and capability inventory at a pinned commit SHA.
+2. **Evidence-Based Discovery & Novelty Gate:** Rejects capabilities already present in the baseline before spending generation budget.
+3. **Isolated Test & Implementation Workspaces (`packages/agents`):** Runs `test_authoring` and `reference_implementation` in separate disposable git worktrees.
+4. **Harbor Packaging & Docker Validation (`packages/harbor`):** Writes `instruction.md`, `task.toml`, `environment/Dockerfile`, `solution/`, and `tests/`, then verifies `nop = 0.0` and `oracle = 1.0` in Docker.
 
 ---
 
-## Privacy and security
+## Requirements
 
-Ownward processes your source code locally. When you connect an AI intelligence provider, relevant code and context is sent to that provider's API in accordance with their data policies.
-
-Ownward will clearly disclose what information is sent externally before any transmission occurs.
-
-Credentials are stored using OS-backed secure storage. They are never written to plaintext project files or included in logs.
+- **Node.js** `>= 20` and **pnpm** `>= 9`
+- **Git**
+- **Docker Desktop** (Linux containers) for isolated baseline checks and Harbor validation
+- **Harbor CLI** (`0.25.x`) for container-based task verification
+- **AI Provider (optional for UI exploration, required for live generation):** A Gemini API key or an authenticated local coding agent (`gemini-cli` or `agy`)
 
 ---
 
-## Development setup
-
-### Prerequisites
-
-- Node.js 20 or later
-- pnpm 9 or later: `npm install -g pnpm`
-- Docker (required for Harbor task execution)
-- Python 3.x with pip (required for Harbor CLI): `pip install "harbor==0.25.*"`
-- Git
-
-### Install dependencies
+## Getting Started
 
 ```bash
+git clone https://github.com/shubham/Ownward.git
+cd Ownward
 pnpm install
 ```
 
-### Run the desktop application
-
-```bash
-pnpm dev
-```
-
-### Build
-
-```bash
-pnpm build
-```
-
-### Run the Task Factory CLI
-
-```bash
-pnpm --filter @ownward/cli dev task-factory \
-  --repo /path/to/repository \
-  --commit <40-char-sha> \
-  --output ./tasks
-```
-
-### Type checking
+### Verify & Build
 
 ```bash
 pnpm typecheck
-```
-
-### Linting
-
-```bash
 pnpm lint
+pnpm test
+pnpm build
+pnpm build:cli
 ```
 
-### Tests
+### Run Desktop App
 
 ```bash
-pnpm test
+pnpm --filter @ownward/app dev
 ```
+
+### Run CLI
+
+```bash
+node tools/cli/dist/index.js --help
+node tools/cli/dist/index.js harbor doctor
+```
+
+---
+
+## Connecting Your AI Provider
+
+- **Desktop App:** Open **Settings & Connections** to add your Gemini API key (stored locally via Electron safeStorage / credential store) and select Free Tier or standard models.
+- **CLI:** Set `GEMINI_API_KEY` in your environment (or `.local/.env` with `--load-dotenv`), or use `--execution-backend agent --agent <gemini-cli|agy>`.
+
+---
+
+## Security, Privacy & Limitations
+
+- **Untrusted Code Execution:** Generated tests and reference patches are executed only inside isolated Docker containers—never directly on the host.
+- **Workspace Isolation:** Coding-agent adapters operate in disposable git worktrees with explicit path scopes.
+- **Local-First Credentials:** API keys are never committed or transmitted anywhere except to your configured provider.
+- **Known Limitations:** Live AI generation requires an active provider key or authenticated local agent; without one, Ownward's assessment and verification views operate in read-only / cached inspection mode.
 
 ---
 
 ## Contributing
 
-See [docs/CONTRIBUTING.md](docs/CONTRIBUTING.md) for contribution guidelines.
-
-Ownward uses a pnpm workspace monorepo. Each package is independently testable. Contributions to the task-factory and harbor integration packages should include validation evidence.
+See [CONTRIBUTING.md](docs/CONTRIBUTING.md) for workspace layout (`apps/app`, `packages/*`, `tools/cli`) and development guidelines.
 
 ---
 
 ## License
 
-License to be determined. See individual package files for details.
+MIT License — see [LICENSE.txt](LICENSE.txt).
