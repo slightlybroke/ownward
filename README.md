@@ -1,49 +1,78 @@
-# Ownward
+<div align="center">
 
-**Build it. Trust it. Own it.**
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/ownward-lockup-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="docs/assets/ownward-lockup-light.svg">
+  <img alt="Ownward" src="docs/assets/ownward-lockup-light.svg" width="360">
+</picture>
 
-Ownward is a voice-first software ownership platform and automated Coding Task Factory for people who build software with AI.
+### **Build it. Trust it. Own it.**
+
+*A voice-first software ownership platform and Docker-verified Coding Task Factory for AI-assisted builders.*
+
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE.txt)
+[![Node.js >= 20](https://img.shields.io/badge/Node.js-%3E%3D20-339933.svg)](package.json)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5.x-3178C6.svg)](tsconfig.base.json)
+[![Electron](https://img.shields.io/badge/Electron-Desktop-47848F.svg)](apps/app/package.json)
+[![Harbor 0.25.x](https://img.shields.io/badge/Harbor-0.25.x-orange.svg)](packages/harbor/package.json)
+
+[Getting Started](docs/getting-started.md) · [Architecture](docs/architecture.md) · [Task Factory](docs/task-factory.md) · [Verification](docs/verification.md) · [Security](docs/security.md)
+
+</div>
 
 ---
 
-## The Problem It Solves
+## Why Ownward?
 
-AI-assisted builders can generate code quickly, but often inherit repositories they cannot easily inspect, explain, or independently verify. Ownward bridges that gap by turning any existing project into a structured ownership workflow—separating verified repository facts from assumptions, and validating every AI-generated change in isolated Docker sandboxes.
+AI-assisted builders can generate code in seconds, but often end up with repositories they cannot easily inspect, explain, or independently verify.
+
+**Ownward** turns any existing local repository into a guided software ownership journey—separating **verified repository facts** from assumptions, and validating every AI-generated change inside **isolated Docker containers** using **Harbor**.
 
 ---
 
-## Key Features & Capabilities
+## Visual Walkthrough
 
-- **Project-First Onboarding:** Select an existing local repository (native folder picker or drag-and-drop) with persisted recent projects.
-- **Voice-First Project Story:** Capture your product vision with a live Web Audio API (`AnalyserNode`) waveform, guided questions (*What are you building? Who is it for? What must never break?*), editable transcripts, and text fallback.
-- **Truthful Repository Assessment (`Understand`):** Distinguishes verified repository facts, executed checks, user-stated intent, and unverified areas.
-- **Guided Coding Task Factory (`Improve`):** Discovers missing capabilities, generates independent black-box tests and reference implementations in isolated git worktrees, and surfaces cost, permissions, and approval controls upfront.
-- **Independent Docker Verification (`Verify`):** Packages tasks for **Harbor v0.25.x** and runs `harbor lint`, `nop` (baseline), and `oracle` (reference patch) checks inside Docker.
-- **Launch Readiness (`Launch`):** Summarizes verified vs. unverified functionality and exports a Software Ownership Report.
-- **BYOK & Local Agent Support (`Settings & Connections`):** Connect your own Gemini API key (Free Tier supported) or local coding-agent adapters (`gemini-cli`, `agy`).
+Ownward guides builders through six clear stages:
+
+| 1. Bring Project | 2. Voice Brief |
+| :---: | :---: |
+| ![Project Selection](docs/assets/01-onboarding.png) | ![Voice Brief Capture](docs/assets/02-voice-brief.png) |
+| *Select an existing local repository via native picker or drag-and-drop.* | *Explain your vision with a live `AnalyserNode` audio waveform and text fallback.* |
+
+| 3. Understand | 4. Improve |
+| :---: | :---: |
+| ![Understand Assessment](docs/assets/03-understand.png) | ![Guided Improve Workflow](docs/assets/04-improve.png) |
+| *Distinguish verified facts, executed checks, and unverified areas.* | *Review scope, cost, and permissions before authorizing Task Factory runs.* |
+
+| 5. Verify | 6. Launch |
+| :---: | :---: |
+| ![Harbor Verification Results](docs/assets/05-verify.png) | ![Launch Readiness](docs/assets/06-launch.png) |
+| *Inspect Docker-isolated `nop` (0.0) and `oracle` (1.0) Harbor results.* | *Review launch readiness and export a Software Ownership Report.* |
 
 ---
 
 ## How It Works
 
-1. **Repository Intelligence (`packages/task-factory`):** Indexes source files, test files, and capability inventory at a pinned commit SHA.
-2. **Evidence-Based Discovery & Novelty Gate:** Rejects capabilities already present in the baseline before spending generation budget.
-3. **Isolated Test & Implementation Workspaces (`packages/agents`):** Runs `test_authoring` and `reference_implementation` in separate disposable git worktrees.
-4. **Harbor Packaging & Docker Validation (`packages/harbor`):** Writes `instruction.md`, `task.toml`, `environment/Dockerfile`, `solution/`, and `tests/`, then verifies `nop = 0.0` and `oracle = 1.0` in Docker.
+```mermaid
+flowchart LR
+  A["Bring Project\n(Pinned Commit)"] --> B["Voice Brief\n(Intent & Guardrails)"]
+  B --> C["Understand\n(Verified Facts)"]
+  C --> D["Improve\n(Task Factory)"]
+  D --> E["Verify\n(Harbor + Docker)"]
+  E --> F["Launch\n(Ownership Report)"]
+```
+
+Under the hood, the **Coding Task Factory** (`packages/task-factory`) enforces strict separation between test authoring and reference implementation:
+
+1. **Repository Intelligence:** Indexes source files, test files, and capability inventory at a pinned commit SHA.
+2. **Novelty Gate:** Rejects capabilities already present in the baseline before spending generation budget.
+3. **Independent Test Authoring:** Writes standalone feature tests in an isolated `git worktree` with zero access to solutions.
+4. **Docker Baseline Gate:** Confirms feature tests fail cleanly (`0/N`) on the unpatched baseline inside Docker.
+5. **Reference Implementation & Harbor Validation:** Implements the feature in a separate worktree, packages it for Harbor `0.25.x`, and verifies `nop = 0.0`, `oracle = 1.0`, and passing regression suites.
 
 ---
 
-## Requirements
-
-- **Node.js** `>= 20` and **pnpm** `>= 9`
-- **Git**
-- **Docker Desktop** (Linux containers) for isolated baseline checks and Harbor validation
-- **Harbor CLI** (`0.25.x`) for container-based task verification
-- **AI Provider (optional for UI exploration, required for live generation):** A Gemini API key or an authenticated local coding agent (`gemini-cli` or `agy`)
-
----
-
-## Getting Started
+## Quick Start
 
 ```bash
 git clone https://github.com/shubham/Ownward.git
@@ -51,7 +80,7 @@ cd Ownward
 pnpm install
 ```
 
-### Verify & Build
+Verify the workspace and launch the desktop app:
 
 ```bash
 pnpm typecheck
@@ -59,45 +88,38 @@ pnpm lint
 pnpm test
 pnpm build
 pnpm build:cli
-```
-
-### Run Desktop App
-
-```bash
 pnpm --filter @ownward/app dev
 ```
 
-### Run CLI
+Or use the CLI directly:
 
 ```bash
-node tools/cli/dist/index.js --help
 node tools/cli/dist/index.js harbor doctor
+node tools/cli/dist/index.js --help
 ```
 
----
-
-## Connecting Your AI Provider
-
-- **Desktop App:** Open **Settings & Connections** to add your Gemini API key (stored locally via Electron safeStorage / credential store) and select Free Tier or standard models.
-- **CLI:** Set `GEMINI_API_KEY` in your environment (or `.local/.env` with `--load-dotenv`), or use `--execution-backend agent --agent <gemini-cli|agy>`.
+See [Getting Started](docs/getting-started.md) for full prerequisites (Node `>= 20`, pnpm `>= 9`, Docker Desktop, Harbor `0.25.x`).
 
 ---
 
-## Security, Privacy & Limitations
+## Documentation
 
-- **Untrusted Code Execution:** Generated tests and reference patches are executed only inside isolated Docker containers—never directly on the host.
-- **Workspace Isolation:** Coding-agent adapters operate in disposable git worktrees with explicit path scopes.
-- **Local-First Credentials:** API keys are never committed or transmitted anywhere except to your configured provider.
-- **Known Limitations:** Live AI generation requires an active provider key or authenticated local agent; without one, Ownward's assessment and verification views operate in read-only / cached inspection mode.
+<details>
+<summary><strong>Explore all developer & user guides</strong></summary>
 
----
+- [Getting Started](docs/getting-started.md) — Prerequisites, installation, environment checks, and first project.
+- [Architecture](docs/architecture.md) — Monorepo packages, Electron IPC, core engine, and Mermaid system diagram.
+- [Coding Task Factory](docs/task-factory.md) — Discovery, novelty gate, isolated worktrees, bounded repair, and checkpoints.
+- [Configuration](docs/configuration.md) — BYOK Gemini setup, coding-agent adapters (`gemini-cli`, `agy`), modes, and budgets.
+- [Verification & Harbor](docs/verification.md) — Harbor `0.25.x` package layout, `nop`/`oracle` gates, and CLI commands.
+- [Security & Privacy](docs/security.md) — Local-first storage, `safeStorage` credentials, Docker isolation, and approval boundaries.
+- [Troubleshooting](docs/troubleshooting.md) — Common Docker, provider `503`/`429`, credential, and lock issues.
+- [Contributing](docs/CONTRIBUTING.md) — Development workflow and contribution guidelines.
 
-## Contributing
-
-See [CONTRIBUTING.md](docs/CONTRIBUTING.md) for workspace layout (`apps/app`, `packages/*`, `tools/cli`) and development guidelines.
+</details>
 
 ---
 
 ## License
 
-MIT License — see [LICENSE.txt](LICENSE.txt).
+MIT License — Copyright (c) 2026 Shubham. See [LICENSE.txt](LICENSE.txt).
