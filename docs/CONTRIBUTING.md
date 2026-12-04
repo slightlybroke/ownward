@@ -6,7 +6,7 @@ Thank you for your interest in Ownward.
 
 Requirements:
 
-- Node.js 20 or later
+- Node.js 22.12.0 or later
 - pnpm 9 or later
 - Docker (required for Harbor task execution)
 - Python 3.x (`pip install "harbor==0.25.*"`)

@@ -10,13 +10,13 @@
 
 *A voice-first software ownership platform and Docker-verified Coding Task Factory for AI-assisted builders.*
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE.txt)
-[![Node.js >= 20](https://img.shields.io/badge/Node.js-%3E%3D20-339933.svg)](package.json)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![Node.js >= 22.12.0](https://img.shields.io/badge/Node.js-%3E%3D22.12.0-339933.svg)](package.json)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.x-3178C6.svg)](tsconfig.base.json)
 [![Electron](https://img.shields.io/badge/Electron-Desktop-47848F.svg)](apps/app/package.json)
 [![Harbor 0.25.x](https://img.shields.io/badge/Harbor-0.25.x-orange.svg)](packages/harbor/package.json)
 
-[Getting Started](docs/getting-started.md) · [Architecture](docs/architecture.md) · [Task Factory](docs/task-factory.md) · [Verification](docs/verification.md) · [Security](docs/security.md)
+[Getting Started](docs/getting-started.md) · [Architecture](docs/architecture.md) · [Task Factory](docs/task-factory.md) · [Verification](docs/verification.md) · [Security](docs/security.md) · [Demo Video](https://youtu.be/mfeAukD-oeQ)
 
 </div>
 
@@ -75,8 +75,8 @@ Under the hood, the **Coding Task Factory** (`packages/task-factory`) enforces s
 ## Quick Start
 
 ```bash
-git clone https://github.com/shubham/Ownward.git
-cd Ownward
+git clone https://github.com/slightlybroke/ownward.git
+cd ownward
 pnpm install
 ```
 
@@ -98,7 +98,7 @@ node tools/cli/dist/index.js harbor doctor
 node tools/cli/dist/index.js --help
 ```
 
-See [Getting Started](docs/getting-started.md) for full prerequisites (Node `>= 20`, pnpm `>= 9`, Docker Desktop, Harbor `0.25.x`).
+See [Getting Started](docs/getting-started.md) for full prerequisites (Node `>= 22.12.0`, pnpm `>= 9`, Docker Desktop, Harbor `0.25.x`).
 
 ---
 
@@ -122,4 +122,4 @@ See [Getting Started](docs/getting-started.md) for full prerequisites (Node `>= 
 
 ## License
 
-MIT License — Copyright (c) 2026 Shubham. See [LICENSE.txt](LICENSE.txt).
+MIT License — Copyright (c) 2026 Shubham. See [LICENSE](LICENSE).

@@ -4,7 +4,7 @@
 
 ## Prerequisites
 
-- **Node.js** `>= 20`
+- **Node.js** `>= 22.12.0`
 - **pnpm** `>= 9`
 - **Git**
 - **Docker Desktop** (Linux containers) — required for isolated baseline checks and Harbor verification
